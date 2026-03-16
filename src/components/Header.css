@@ -1,0 +1,193 @@
+/* Header Styles */
+.header {
+  background-color: var(--secondary);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 2px solid var(--primary);
+}
+
+.header_container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Logo Section */
+.Logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  margin-right: 2rem;
+}
+
+.Logo img {
+  height: 42px;
+  width: auto;
+  filter: brightness(0) saturate(100%) invert(16%) sepia(94%) saturate(4414%)
+    hue-rotate(346deg) brightness(94%) contrast(94%);
+}
+
+.Logo p {
+  color: var(--primary);
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-family: "Cairo", sans-serif;
+  margin: 0;
+  line-height: 1;
+}
+
+/* Navigation Links - في المنتصف */
+.header_links {
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  margin: 0 2rem;
+}
+
+.header_links a {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  position: relative;
+  padding: 0.3rem 0;
+  white-space: nowrap;
+}
+
+.header_links a:hover {
+  color: var(--primary);
+}
+
+/* Search Bar - على اليمين */
+.search_bar {
+  flex: 0 0 350px;
+  margin-left: auto;
+}
+
+.search_bar .MuiPaper-root {
+  background-color: var(--background) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 30px !important;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  height: 42px;
+}
+
+.search_bar .MuiInputBase-input {
+  color: var(--text-primary) !important;
+  font-size: 0.95rem;
+  padding: 8px 15px !important;
+  font-weight: 400;
+}
+
+.search_bar .MuiInputBase-input::placeholder {
+  color: var(--text-secondary) !important;
+  opacity: 0.8;
+  font-size: 0.9rem;
+}
+
+.search_bar .MuiIconButton-root {
+  color: var(--primary) !important;
+  padding: 6px !important;
+}
+
+/* Responsive Design */
+@media (max-width: 1100px) {
+  .header_container {
+    padding: 0.6rem 1rem;
+  }
+
+  .Logo {
+    margin-right: 1rem;
+  }
+
+  .Logo p {
+    font-size: 1.5rem;
+  }
+
+  .Logo img {
+    height: 38px;
+  }
+
+  .header_links {
+    gap: 2rem;
+    margin: 0 1rem;
+  }
+
+  .search_bar {
+    flex: 0 0 280px;
+  }
+}
+
+@media (max-width: 900px) {
+  .header_container {
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    padding: 0.8rem 1rem;
+  }
+
+  .Logo {
+    order: 1;
+    margin-right: 0;
+  }
+
+  .search_bar {
+    order: 2;
+    flex: 0 1 250px;
+    margin-left: auto;
+  }
+
+  .header_links {
+    order: 3;
+    width: 100%;
+    margin: 0.5rem 0 0;
+    gap: 2.5rem;
+    justify-content: center;
+    flex: 0 0 100%;
+  }
+
+  .header_links a {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .Logo p {
+    font-size: 1.3rem;
+  }
+
+  .Logo img {
+    height: 32px;
+  }
+
+  .header_links {
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .search_bar {
+    flex: 1 1 100%;
+    order: 3;
+    margin-left: 0;
+    margin-top: 0.5rem;
+  }
+
+  .header_links {
+    order: 2;
+  }
+
+  .search_bar .MuiPaper-root {
+    width: 100% !important;
+  }
+}
