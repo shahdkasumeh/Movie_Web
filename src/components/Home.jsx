@@ -63,10 +63,7 @@ const Home = () => {
             key={index}
             title={item.Title}
             Year={item.Year}
-            time={item.Runtime}
-            category={item.Genre}
             poster={item.Poster}
-            rating={item.Ratings?.[0]?.Value || "N/A"}
           />
         ))}
       </div>

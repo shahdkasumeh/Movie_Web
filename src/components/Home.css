@@ -271,7 +271,7 @@
   bottom: -60px;
   left: 0;
   right: 0;
-  margin: 0 auto;
+  margin: 15px auto;
   width: 85%;
   background: var(--primary);
   color: var(--text-primary);
@@ -517,10 +517,6 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--primary);
+  background: var(--secondary);
   border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #f40612;
 }

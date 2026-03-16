@@ -17,13 +17,12 @@
   width: 100%;
 }
 
-/* Logo Section */
+/* Logo Section - على اليسار */
 .Logo {
   display: flex;
   align-items: center;
   gap: 8px;
   flex: 0 0 auto;
-  margin-right: 2rem;
 }
 
 .Logo img {
@@ -44,14 +43,15 @@
   line-height: 1;
 }
 
-/* Navigation Links - في المنتصف */
+/* Navigation Links - على اليمين */
 .header_links {
   display: flex;
   gap: 3rem;
   align-items: center;
-  justify-content: center;
-  flex: 1 1 auto;
-  margin: 0 2rem;
+  justify-content: flex-end;
+  flex: 0 0 auto; /* ثابت لا يتمدد */
+  margin-left: auto; /* يدفع الروابط إلى أقصى اليمين */
+  margin-right: 2rem; /* مسافة بين الروابط والبحث */
 }
 
 .header_links a {
@@ -69,10 +69,9 @@
   color: var(--primary);
 }
 
-/* Search Bar - على اليمين */
+/* Search Bar - على اليمين بعد الروابط */
 .search_bar {
   flex: 0 0 350px;
-  margin-left: auto;
 }
 
 .search_bar .MuiPaper-root {
@@ -108,10 +107,6 @@
     padding: 0.6rem 1rem;
   }
 
-  .Logo {
-    margin-right: 1rem;
-  }
-
   .Logo p {
     font-size: 1.5rem;
   }
@@ -122,7 +117,7 @@
 
   .header_links {
     gap: 2rem;
-    margin: 0 1rem;
+    margin-right: 1.5rem;
   }
 
   .search_bar {
@@ -139,26 +134,21 @@
 
   .Logo {
     order: 1;
-    margin-right: 0;
-  }
-
-  .search_bar {
-    order: 2;
-    flex: 0 1 250px;
-    margin-left: auto;
+    flex: 0 0 auto;
   }
 
   .header_links {
-    order: 3;
-    width: 100%;
-    margin: 0.5rem 0 0;
-    gap: 2.5rem;
-    justify-content: center;
-    flex: 0 0 100%;
+    order: 2;
+    margin-left: 0;
+    margin-right: 0;
+    flex: 0 0 auto; /* تغيير من flex: 1 1 auto إلى flex: 0 0 auto */
+    justify-content: flex-end;
   }
 
-  .header_links a {
-    font-size: 1rem;
+  .search_bar {
+    order: 3;
+    flex: 0 1 250px;
+    margin-left: auto; /* دفع شريط البحث لليمين */
   }
 }
 
@@ -171,23 +161,30 @@
     height: 32px;
   }
 
-  .header_links {
-    gap: 1.5rem;
+  .header_container {
+    justify-content: space-between;
     flex-wrap: wrap;
+  }
+
+  .Logo {
+    order: 1;
+  }
+
+  .header_links {
+    order: 2;
+    gap: 1.5rem;
+    flex: 0 0 auto; /* ثابت لا يتمدد */
+    margin-left: auto; /* دفع الروابط لليمين */
   }
 
   .search_bar {
     flex: 1 1 100%;
     order: 3;
-    margin-left: 0;
     margin-top: 0.5rem;
+    margin-left: 0; /* إلغاء الهامش */
   }
 
-  .header_links {
-    order: 2;
-  }
-
-  .search_bar .MuiPaper-root {
-    width: 100% !important;
+  .header_links a {
+    font-size: 1rem;
   }
 }

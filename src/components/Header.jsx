@@ -15,7 +15,6 @@ function Header() {
         <div className="header_links">
           <Link to="/">Home</Link>
           <Link to="/MyList">My List</Link>
-          <Link to="/Trending">Trending</Link>
         </div>
       </div>
     </div>
