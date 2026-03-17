@@ -1,7 +1,20 @@
 import React from "react";
-import "./MovieCard.css"; // تأكد من استيراد ملف CSS
+import "./MovieCard.css";
+import { useAuth } from "../context/GlobalApi";
 
 const MovieCard = ({ title, Year, poster }) => {
+  const { dispatch } = useAuth();
+
+  const handleAddToList = () => {
+    dispatch({
+      type: "ADD_TO_LIST",
+      payload: {
+        title: title,
+        year: Year,
+        poster: poster,
+      },
+    });
+  };
   return (
     <div className="movie-card">
       <div className="movie-poster">
@@ -13,7 +26,9 @@ const MovieCard = ({ title, Year, poster }) => {
           <span className="movie-year">{Year}</span>
         </div>
       </div>
-      <button className="movie-watch-btn">ADD TO LIST</button>
+      <button className="movie-watch-btn" onClick={handleAddToList}>
+        ADD TO LIST
+      </button>
     </div>
   );
 };

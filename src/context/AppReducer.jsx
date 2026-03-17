@@ -5,6 +5,7 @@ export const initialState = {
   movies: [],
   searchMovie: [],
   searchTerm: "", // مصطلح البحث
+  movieList: [],
 };
 
 const AppReducer = (state = initialState, action) => {
@@ -31,6 +32,11 @@ const AppReducer = (state = initialState, action) => {
         searchMovie: filtered,
       };
     }
+    case "ADD_TO_LIST":
+      return {
+        ...state,
+        movieList: [...state.movieList, action.payload],
+      };
     default:
       return state;
   }

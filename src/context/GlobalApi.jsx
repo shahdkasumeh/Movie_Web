@@ -30,6 +30,7 @@ const GlobalApi = ({ children }) => {
         movies: state.movies,
         searchTerm: state.searchTerm,
         searchMovie: state.searchMovie,
+        movieList: state.movieList,
         dispatch: dispatch,
       }}
     >
