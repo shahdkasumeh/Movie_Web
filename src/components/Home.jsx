@@ -3,30 +3,53 @@ import Paper from "@mui/material/Paper";
 import InputBase from "@mui/material/InputBase";
 import IconButton from "@mui/material/IconButton";
 import SearchIcon from "@mui/icons-material/Search";
+import { useSearchMovies } from "../context/SearchApi";
 import { useAuth } from "../context/GlobalApi";
+import { useState, useEffect } from "react";
+// *** تغيير REACT QUERY 5: إضافة useSearchMovies + useState/useEffect لـ debounce بحث server-side ***
 import MovieCard from "./MovieCard";
 import MovieBackground from "../img/movie_background.jpg";
 import "./Home.css";
 
 const Home = () => {
-  const { dispatch, movies, searchTerm, searchMovie } = useAuth();
+  const { dispatch } = useAuth(); // *** تغيير REACT QUERY 5: احتفاظ بـ dispatch لـ watchlist فقط، إزالة movies/search ***
 
-  // handle search movie function
+  const [searchKey, setSearchKey] = useState(""); // *** تغيير REACT QUERY 5: searchKey لـ useQuery key ***
+  const [debouncedKey, setDebouncedKey] = useState("");
+
+  // debounce بسيط للبحث (300ms تأخير)
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedKey(searchKey);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [searchKey]);
+
   const handleFilterMovies = (event) => {
     const searchValue = event.target.value;
-    dispatch({
-      type: "SET_SEARCH_TERM",
-      payload: searchValue,
-    });
+    setSearchKey(searchValue);
   };
-  console.log("Movies:", movies);
-  console.log("SearchMovie:", searchMovie);
+  console.log("Debounced SearchKey:", debouncedKey);
 
-  // Loading check
-  if (!movies || movies.length === 0) {
+  const {
+    data: movies,
+    isLoading,
+    error,
+  } = useSearchMovies(debouncedKey || "Potter");
+  // *** تغيير REACT QUERY 5: useSearchMovies بدلاً من context movies/searchMovie ***
+
+  if (isLoading) {
     return (
       <div style={{ textAlign: "center", padding: "50px", color: "#666" }}>
-        Loading movies...
+        جاري تحميل الأفلام...
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div style={{ textAlign: "center", padding: "50px", color: "red" }}>
+        خطأ في جلب الأفلام: {error.message}
       </div>
     );
   }
@@ -58,14 +81,19 @@ const Home = () => {
         </Paper>
       </div>
       <div className="set_movie">
-        {(searchTerm.trim() ? searchMovie : movies).map((item, index) => (
-          <MovieCard
-            key={index}
-            title={item.Title}
-            Year={item.Year}
-            poster={item.Poster}
-          />
-        ))}
+        {movies.map(
+          (
+            item,
+            index, // *** تغيير REACT QUERY 5: دائماً movies من query (server-side search) - لا حاجة لفلترة محلية ***
+          ) => (
+            <MovieCard
+              key={index}
+              title={item.Title}
+              Year={item.Year}
+              poster={item.Poster}
+            />
+          ),
+        )}
       </div>
     </div>
   );
